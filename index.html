@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LAB MAYA — Laboratorium Virtual Interaktif</title>
+  <meta name="description" content="Platform laboratorium virtual interaktif untuk siswa SMK" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/laboratory.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════
+       SCREEN: LOGIN
+  ═══════════════════════════════════════════════ -->
+  <div id="screen-login" class="screen active">
+    <div class="login-bg">
+      <div class="login-bg-orb orb-1"></div>
+      <div class="login-bg-orb orb-2"></div>
+      <div class="login-bg-orb orb-3"></div>
+    </div>
+
+    <div class="login-container">
+      <!-- Brand -->
+      <div class="login-brand">
+        <div class="brand-logo">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="24" cy="24" r="22" fill="url(#grad-logo)" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
+            <path d="M14 34 L24 14 L34 34" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M17.5 27.5 H30.5" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="24" cy="12" r="2.5" fill="white" opacity="0.9"/>
+            <defs>
+              <linearGradient id="grad-logo" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#6366f1"/>
+                <stop offset="1" stop-color="#0ea5e9"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">LAB MAYA</span>
+          <span class="brand-tagline">Virtual Laboratory Platform</span>
+        </div>
+      </div>
+
+      <!-- Card -->
+      <div class="login-card">
+        <div class="login-card-header">
+          <h1>Masuk ke Laboratorium</h1>
+          <p>Lengkapi identitas Anda untuk memulai sesi praktikum</p>
+        </div>
+
+        <form id="login-form" class="login-form" novalidate>
+          <!-- Nama -->
+          <div class="form-group">
+            <label for="input-name">
+              <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z"/></svg>
+              Nama Lengkap
+            </label>
+            <input type="text" id="input-name" placeholder="Masukkan nama lengkap Anda" autocomplete="name" />
+            <span class="form-error" id="err-name"></span>
+          </div>
+
+          <!-- Kelas -->
+          <div class="form-group">
+            <label for="input-class">
+              <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3zM3.31 9.397L5 10.12v4.102a8.969 8.969 0 00-1.05-.174 1 1 0 01-.89-.89 11.115 11.115 0 01.25-3.762zm5.99 7.176A9.026 9.026 0 007 14.935v-3.957l1.818.78a3 3 0 002.364 0l5.508-2.361a11.026 11.026 0 01.25 3.762 1 1 0 01-.89.89 8.968 8.968 0 00-5.35 2.524 1 1 0 01-1.4 0zM6 18a1 1 0 001-1v-2.065a8.935 8.935 0 00-2-.712V17a1 1 0 001 1z"/></svg>
+              Kelas / Rombel
+            </label>
+            <select id="input-class">
+              <option value="">— Pilih Kelas —</option>
+              <option value="X KIMIA INDUSTRI 1">X Kimia Industri 1</option>
+              <option value="X KIMIA INDUSTRI 2">X Kimia Industri 2</option>
+              <option value="XI KIMIA INDUSTRI 1">XI Kimia Industri 1</option>
+              <option value="XI KIMIA INDUSTRI 2">XI Kimia Industri 2</option>
+              <option value="XII KIMIA INDUSTRI 1">XII Kimia Industri 1</option>
+              <option value="XII KIMIA INDUSTRI 2">XII Kimia Industri 2</option>
+              <option value="X TEKNIK KIMIA">X Teknik Kimia</option>
+              <option value="XI TEKNIK KIMIA">XI Teknik Kimia</option>
+              <option value="XII TEKNIK KIMIA">XII Teknik Kimia</option>
+            </select>
+            <span class="form-error" id="err-class"></span>
+          </div>
+
+          <!-- Laboratorium -->
+          <div class="form-group">
+            <label for="input-lab">
+              <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M7 2a1 1 0 00-.707 1.707L7 4.414v3.758a1 1 0 01-.293.707l-4 4C.817 14.769 2.156 18 4.828 18h10.343c2.673 0 4.012-3.231 2.122-5.121l-4-4A1 1 0 0113 8.172V4.414l.707-.707A1 1 0 0013 2H7zm2 6.172V4h2v4.172a3 3 0 00.879 2.12l1.027 1.028a4 4 0 00-2.171.102l-.47.156a4 4 0 01-2.53 0l-.563-.187a1.993 1.993 0 00-.114-.035l1.063-1.063A3 3 0 009 8.172z" clip-rule="evenodd"/></svg>
+              Pilih Laboratorium
+            </label>
+            <select id="input-lab">
+              <option value="">— Pilih Laboratorium —</option>
+              <option value="biodiesel">Pembuatan Biodiesel dari Minyak Jelantah</option>
+              <option value="titrasi">Titrasi Asam Basa</option>
+              <option value="destilasi">Distilasi Sederhana</option>
+              <option value="elektrolisis">Elektrolisis Larutan</option>
+            </select>
+            <span class="form-error" id="err-lab"></span>
+          </div>
+
+          <button type="submit" class="btn-primary btn-login" id="btn-login">
+            <span class="btn-text">Masuk Laboratorium</span>
+            <span class="btn-icon">
+              <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 3a1 1 0 00-1 1v12a1 1 0 102 0V4a1 1 0 00-1-1zm10.293 9.293a1 1 0 001.414 1.414l3-3a1 1 0 000-1.414l-3-3a1 1 0 10-1.414 1.414L14.586 9H7a1 1 0 100 2h7.586l-1.293 1.293z" clip-rule="evenodd"/></svg>
+            </span>
+          </button>
+        </form>
+
+        <p class="login-note">
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>
+          Mode demonstrasi — data tersimpan lokal di perangkat ini
+        </p>
+      </div>
+
+      <!-- Footer info -->
+      <div class="login-features">
+        <div class="feature-item">
+          <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+          Simulasi Interaktif
+        </div>
+        <div class="feature-item">
+          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9 4.804A7.968 7.968 0 005.5 4c-1.255 0-2.443.29-3.5.804v10A7.969 7.969 0 015.5 14c1.669 0 3.218.51 4.5 1.385A7.962 7.962 0 0114.5 14c1.255 0 2.443.29 3.5.804v-10A7.968 7.968 0 0014.5 4c-1.255 0-2.443.29-3.5.804V12a1 1 0 11-2 0V4.804z"/></svg>
+          Materi Terstruktur
+        </div>
+        <div class="feature-item">
+          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M2 10a8 8 0 018-8v8h8a8 8 0 11-16 0z"/><path d="M12 2.252A8.014 8.014 0 0117.748 8H12V2.252z"/></svg>
+          Penilaian Otomatis
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       SCREEN: DASHBOARD
+  ═══════════════════════════════════════════════ -->
+  <div id="screen-dashboard" class="screen">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <svg viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="17" fill="url(#sg)"/><path d="M10 26 L18 10 L26 26" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 21 H23" stroke="white" stroke-width="2" stroke-linecap="round"/><defs><linearGradient id="sg" x1="0" y1="0" x2="36" y2="36"><stop stop-color="#6366f1"/><stop offset="1" stop-color="#0ea5e9"/></linearGradient></defs></svg>
+        </div>
+        <span class="sidebar-brand">LAB MAYA</span>
+        <button class="sidebar-close" id="sidebar-close" aria-label="Tutup menu">
+          <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" data-nav="dashboard">
+          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/></svg>
+          <span>Dashboard</span>
+        </a>
+        <a href="#" class="nav-item" data-nav="lab-list">
+          <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M7 2a1 1 0 00-.707 1.707L7 4.414v3.758a1 1 0 01-.293.707l-4 4C.817 14.769 2.156 18 4.828 18h10.343c2.673 0 4.012-3.231 2.122-5.121l-4-4A1 1 0 0113 8.172V4.414l.707-.707A1 1 0 0013 2H7zm2 6.172V4h2v4.172a3 3 0 00.879 2.12l1.027 1.028a4 4 0 00-2.171.102l-.47.156a4 4 0 01-2.53 0l-.563-.187a1.993 1.993 0 00-.114-.035l1.063-1.063A3 3 0 009 8.172z" clip-rule="evenodd"/></svg>
+          <span>Laboratorium</span>
+        </a>
+        <a href="#" class="nav-item" data-nav="history">
+          <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/></svg>
+          <span>Riwayat</span>
+        </a>
+        <a href="#" class="nav-item" data-nav="safety">
+          <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+          <span>K3 & Keselamatan</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-info-sidebar" id="sidebar-user-info">
+          <div class="user-avatar-sm" id="sidebar-avatar">R</div>
+          <div>
+            <div class="user-name-sm" id="sidebar-name">-</div>
+            <div class="user-class-sm" id="sidebar-class">-</div>
+          </div>
+        </div>
+        <button class="btn-logout" id="btn-logout">
+          <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 3a1 1 0 00-1 1v12a1 1 0 102 0V4a1 1 0 00-1-1zm10.293 9.293a1 1 0 001.414 1.414l3-3a1 1 0 000-1.414l-3-3a1 1 0 10-1.414 1.414L14.586 9H7a1 1 0 100 2h7.586l-1.293 1.293z" clip-rule="evenodd"/></svg>
+          Keluar
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main content -->
+    <div class="main-wrapper">
+      <!-- Topbar -->
+      <header class="topbar">
+        <button class="topbar-menu" id="topbar-menu">
+          <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 15a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd"/></svg>
+        </button>
+        <div class="topbar-title" id="topbar-title">Dashboard</div>
+        <div class="topbar-right">
+          <div class="topbar-clock" id="topbar-clock"></div>
+          <div class="topbar-user">
+            <div class="user-avatar" id="topbar-avatar">R</div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Content Panels -->
+      <main class="content-area">
+
+        <!-- PANEL: Dashboard Home -->
+        <section class="content-panel active" id="panel-dashboard">
+          <div class="greeting-banner">
+            <div class="greeting-text">
+              <span class="greeting-line" id="greeting-text">Selamat Datang!</span>
+              <h2 id="greeting-name">Siswa</h2>
+              <p id="greeting-class">-</p>
+            </div>
+            <div class="greeting-illustration">
+              <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="60" cy="60" r="55" fill="url(#gi)" opacity="0.15"/>
+                <path d="M40 85 L60 40 L80 85" stroke="url(#gi)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M46 70 H74" stroke="url(#gi)" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="60" cy="36" r="5" fill="url(#gi)"/>
+                <circle cx="35" cy="55" r="8" stroke="url(#gi)" stroke-width="2" stroke-dasharray="4 3"/>
+                <circle cx="85" cy="65" r="6" stroke="url(#gi)" stroke-width="2" stroke-dasharray="3 3"/>
+                <defs><linearGradient id="gi" x1="0" y1="0" x2="120" y2="120"><stop stop-color="#6366f1"/><stop offset="1" stop-color="#0ea5e9"/></linearGradient></defs>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Stats -->
+          <div class="stats-row">
+            <div class="stat-card">
+              <div class="stat-icon stat-icon-blue">
+                <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M7 2a1 1 0 00-.707 1.707L7 4.414v3.758a1 1 0 01-.293.707l-4 4C.817 14.769 2.156 18 4.828 18h10.343c2.673 0 4.012-3.231 2.122-5.121l-4-4A1 1 0 0113 8.172V4.414l.707-.707A1 1 0 0013 2H7z" clip-rule="evenodd"/></svg>
+              </div>
+              <div class="stat-info">
+                <span class="stat-value" id="stat-total">4</span>
+                <span class="stat-label">Total Lab</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon stat-icon-green">
+                <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l3-3z" clip-rule="evenodd"/></svg>
+              </div>
+              <div class="stat-info">
+                <span class="stat-value" id="stat-done">0</span>
+                <span class="stat-label">Selesai</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon stat-icon-orange">
+                <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/></svg>
+              </div>
+              <div class="stat-info">
+                <span class="stat-value" id="stat-progress">0</span>
+                <span class="stat-label">Sedang Dikerjakan</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon stat-icon-purple">
+                <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              </div>
+              <div class="stat-info">
+                <span class="stat-value" id="stat-avg-score">-</span>
+                <span class="stat-label">Rata-rata Nilai</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lab Cards -->
+          <div class="section-header">
+            <h3>Daftar Laboratorium</h3>
+            <span class="section-badge">4 Lab Tersedia</span>
+          </div>
+          <div class="lab-grid" id="lab-cards-grid">
+            <!-- Generated by JS -->
+          </div>
+
+          <!-- Activity Log -->
+          <div class="section-header" style="margin-top:2rem;">
+            <h3>Riwayat Aktivitas</h3>
+          </div>
+          <div class="activity-list" id="activity-list">
+            <div class="activity-empty">Belum ada aktivitas tercatat.</div>
+          </div>
+        </section>
+
+        <!-- PANEL: Lab List -->
+        <section class="content-panel" id="panel-lab-list">
+          <div class="panel-header">
+            <h2>Semua Laboratorium</h2>
+            <p>Pilih laboratorium yang ingin Anda kerjakan</p>
+          </div>
+          <div class="lab-grid" id="lab-cards-list">
+            <!-- Generated by JS -->
+          </div>
+        </section>
+
+        <!-- PANEL: History -->
+        <section class="content-panel" id="panel-history">
+          <div class="panel-header">
+            <h2>Riwayat Praktikum</h2>
+            <div class="panel-actions">
+              <button class="btn-secondary" id="btn-export-csv">
+                <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+                Ekspor CSV
+              </button>
+            </div>
+          </div>
+          <div class="history-table-wrap">
+            <table class="history-table">
+              <thead>
+                <tr>
+                  <th>Tanggal</th>
+                  <th>Laboratorium</th>
+                  <th>Skor Simulasi</th>
+                  <th>Nilai Kuis</th>
+                  <th>Nilai Akhir</th>
+                  <th>Predikat</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="history-tbody">
+                <tr><td colspan="7" class="table-empty">Belum ada riwayat praktikum.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- PANEL: Safety -->
+        <section class="content-panel" id="panel-safety">
+          <div class="panel-header">
+            <h2>Keselamatan dan Kesehatan Kerja (K3)</h2>
+            <p>Pelajari protokol keselamatan sebelum memulai praktikum</p>
+          </div>
+          <div class="safety-content" id="safety-content">
+            <!-- Generated by JS -->
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       SCREEN: LABORATORY
+  ═══════════════════════════════════════════════ -->
+  <div id="screen-lab" class="screen">
+    <!-- Lab Header -->
+    <header class="lab-header">
+      <button class="lab-back-btn" id="lab-back-btn">
+        <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clip-rule="evenodd"/></svg>
+        Dashboard
+      </button>
+      <div class="lab-header-title">
+        <div class="lab-header-logo">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M9 3H15V9L19 17C19.5 18 19 19.5 17.5 20C16.5 20.5 15 20 14.5 19L12 14L9.5 19C9 20 7.5 20.5 6.5 20C5 19.5 4.5 18 5 17L9 9V3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 7H15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <div>
+          <span id="lab-header-name">Laboratorium Virtual</span>
+          <span class="lab-header-sub" id="lab-header-sub">Siap dimulai</span>
+        </div>
+      </div>
+      <div class="lab-header-actions">
+        <div class="lab-timer">
+          <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/></svg>
+          <span id="lab-timer-display">00:00</span>
+        </div>
+        <button class="btn-danger-sm" id="lab-reset-btn">Reset</button>
+      </div>
+    </header>
+
+    <!-- Lab Body -->
+    <div class="lab-body">
+      <!-- Left Panel: Inventory -->
+      <aside class="lab-panel lab-panel-left" id="lab-panel-left">
+        <div class="lab-panel-header">
+          <h3>Alat &amp; Bahan</h3>
+          <div class="inventory-search">
+            <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd"/></svg>
+            <input type="text" id="inventory-search" placeholder="Cari alat..." />
+          </div>
+          <div class="inventory-tabs" id="inventory-tabs">
+            <button class="inv-tab active" data-tab="alat">Alat</button>
+            <button class="inv-tab" data-tab="bahan">Bahan</button>
+          </div>
+        </div>
+        <div class="inventory-list" id="inventory-list">
+          <!-- Generated by JS -->
+        </div>
+        <div class="item-info-panel" id="item-info-panel">
+          <div class="item-info-empty">
+            <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="20" stroke="currentColor" stroke-width="2" stroke-dasharray="6 4"/><path d="M24 16v8M24 28v2" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+            <p>Klik item untuk melihat informasi</p>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Center Panel: Work Area -->
+      <main class="lab-work-area" id="lab-work-area">
+        <div class="work-area-header">
+          <span class="work-area-label">Area Praktikum</span>
+          <div class="work-area-status" id="work-area-status">
+            <span class="status-dot active"></span>
+            <span id="work-status-text">Siap</span>
+          </div>
+        </div>
+
+        <div class="lab-bench" id="lab-bench">
+          <div class="bench-surface">
+            <div class="bench-grid"></div>
+            <div class="bench-label">Meja Laboratorium</div>
+          </div>
+          <div class="bench-items" id="bench-items">
+            <!-- Draggable items placed here -->
+          </div>
+          <div class="drop-hint" id="drop-hint">
+            <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="20" stroke="currentColor" stroke-width="2" stroke-dasharray="5 4" opacity="0.5"/><path d="M24 16v16M16 24h16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" opacity="0.5"/></svg>
+            <p>Seret alat atau bahan ke sini</p>
+          </div>
+        </div>
+
+        <!-- Step Controls -->
+        <div class="step-controls" id="step-controls">
+          <button class="btn-step btn-prev" id="step-prev-btn" disabled>
+            <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+            Sebelumnya
+          </button>
+          <div class="step-counter">
+            <span id="step-current">1</span> / <span id="step-total">5</span>
+          </div>
+          <button class="btn-step btn-next" id="step-next-btn">
+            Selanjutnya
+            <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"/></svg>
+          </button>
+        </div>
+      </main>
+
+      <!-- Right Panel: Guide -->
+      <aside class="lab-panel lab-panel-right" id="lab-panel-right">
+        <!-- Progress -->
+        <div class="guide-progress-wrap">
+          <div class="guide-progress-header">
+            <span>Progres Praktikum</span>
+            <span id="guide-progress-pct">0%</span>
+          </div>
+          <div class="guide-progress-bar">
+            <div class="guide-progress-fill" id="guide-progress-fill" style="width:0%"></div>
+          </div>
+        </div>
+
+        <!-- Step Content -->
+        <div class="guide-step-wrap" id="guide-step-wrap">
+          <div class="guide-step-badge" id="guide-step-badge">Tahap 1</div>
+          <h3 class="guide-step-title" id="guide-step-title">Judul Tahap</h3>
+          <p class="guide-step-desc" id="guide-step-desc">Deskripsi tahap akan muncul di sini.</p>
+
+          <div class="guide-tasks" id="guide-tasks">
+            <!-- Task checklist generated by JS -->
+          </div>
+
+          <div class="guide-science" id="guide-science">
+            <!-- Scientific explanation -->
+          </div>
+        </div>
+
+        <!-- Activity Log -->
+        <div class="lab-log-wrap">
+          <div class="lab-log-header">
+            <svg viewBox="0 0 16 16" fill="currentColor"><path d="M5 3a2 2 0 00-2 2v2.586l-1.293 1.293A1 1 0 002 10v4a1 1 0 001 1h10a1 1 0 001-1v-4a1 1 0 00-.293-.707L12.5 7.586V5a2 2 0 00-2-2H5zm4 7a1 1 0 11-2 0 1 1 0 012 0z"/></svg>
+            Log Aktivitas
+          </div>
+          <div class="lab-log" id="lab-log">
+            <div class="log-entry log-info">Sesi laboratorium dimulai.</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       SCREEN: QUIZ
+  ═══════════════════════════════════════════════ -->
+  <div id="screen-quiz" class="screen">
+    <div class="quiz-container">
+      <div class="quiz-header">
+        <div class="quiz-header-info">
+          <h2 id="quiz-title">Evaluasi Praktikum</h2>
+          <p id="quiz-subtitle">Jawab pertanyaan berikut dengan teliti</p>
+        </div>
+        <div class="quiz-meta">
+          <div class="quiz-timer-box">
+            <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/></svg>
+            <span id="quiz-timer">20:00</span>
+          </div>
+          <div class="quiz-progress-info">
+            <span id="quiz-q-current">1</span>/<span id="quiz-q-total">10</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="quiz-progress-bar-wrap">
+        <div class="quiz-progress-bar">
+          <div class="quiz-progress-fill" id="quiz-progress-fill" style="width:10%"></div>
+        </div>
+      </div>
+
+      <div class="quiz-body">
+        <div class="quiz-question-wrap" id="quiz-question-wrap">
+          <!-- Generated by JS -->
+        </div>
+      </div>
+
+      <div class="quiz-footer">
+        <button class="btn-secondary" id="quiz-prev-btn" disabled>
+          <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+          Sebelumnya
+        </button>
+        <div class="quiz-dots" id="quiz-dots"></div>
+        <button class="btn-primary" id="quiz-next-btn">
+          Selanjutnya
+          <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       SCREEN: RESULTS
+  ═══════════════════════════════════════════════ -->
+  <div id="screen-results" class="screen">
+    <div class="results-container" id="results-container">
+      <!-- Generated by JS -->
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       MODALS
+  ═══════════════════════════════════════════════ -->
+
+  <!-- Safety Modal -->
+  <div class="modal-overlay" id="modal-safety" role="dialog" aria-modal="true" aria-labelledby="modal-safety-title">
+    <div class="modal modal-safety-modal">
+      <div class="modal-header">
+        <div class="modal-icon modal-icon-warning">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L1 21h22L12 2zm0 3.516L20.516 19H3.484L12 5.516zM11 10v4h2v-4h-2zm0 6v2h2v-2h-2z"/></svg>
+        </div>
+        <div>
+          <h2 id="modal-safety-title">Briefing Keselamatan K3</h2>
+          <p>Sebelum memulai praktikum, pastikan Anda memahami prosedur keselamatan</p>
+        </div>
+        <button class="modal-close" id="modal-safety-close" aria-label="Tutup">
+          <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modal-safety-body">
+        <!-- Generated by JS -->
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" id="modal-safety-cancel">Batalkan</button>
+        <button class="btn-primary" id="modal-safety-confirm" disabled>
+          Saya Mengerti, Mulai Praktikum
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Item Info Modal -->
+  <div class="modal-overlay" id="modal-item" role="dialog" aria-modal="true">
+    <div class="modal modal-item-modal">
+      <div class="modal-header">
+        <div class="modal-item-icon" id="modal-item-icon">🧪</div>
+        <div>
+          <h3 id="modal-item-name">Nama Alat</h3>
+          <p id="modal-item-category">Kategori</p>
+        </div>
+        <button class="modal-close" id="modal-item-close">
+          <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="item-detail-grid">
+          <div class="item-detail-section">
+            <h4>Fungsi</h4>
+            <p id="modal-item-function">-</p>
+          </div>
+          <div class="item-detail-section">
+            <h4>Cara Penggunaan</h4>
+            <p id="modal-item-usage">-</p>
+          </div>
+          <div class="item-detail-section" id="modal-item-hazard-wrap">
+            <h4>⚠️ Peringatan Keselamatan</h4>
+            <p id="modal-item-hazard">-</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Error Modal -->
+  <div class="modal-overlay" id="modal-error" role="dialog" aria-modal="true">
+    <div class="modal modal-error-modal">
+      <div class="modal-header">
+        <div class="modal-icon modal-icon-danger">
+          <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>
+        </div>
+        <div>
+          <h3 id="modal-error-title">Tindakan Tidak Tepat</h3>
+        </div>
+        <button class="modal-close" id="modal-error-close">
+          <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p id="modal-error-message">Deskripsi kesalahan.</p>
+        <div class="error-detail-box">
+          <h4>Mengapa ini salah?</h4>
+          <p id="modal-error-reason">-</p>
+        </div>
+        <div class="error-solution-box">
+          <h4>✅ Solusi</h4>
+          <p id="modal-error-solution">-</p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-primary" id="modal-error-ok">Mengerti</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quiz Review Modal -->
+  <div class="modal-overlay" id="modal-review" role="dialog" aria-modal="true">
+    <div class="modal modal-review-modal">
+      <div class="modal-header">
+        <h3>Pembahasan Soal</h3>
+        <button class="modal-close" id="modal-review-close">
+          <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modal-review-body">
+        <!-- Generated by JS -->
+      </div>
+      <div class="modal-footer">
+        <button class="btn-primary" id="modal-review-close-btn">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- JavaScript -->
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/simulation.js"></script>
+  <script src="js/laboratory.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
